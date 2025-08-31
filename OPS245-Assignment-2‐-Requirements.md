@@ -41,7 +41,8 @@ Issue the following command to apply the changes. If you receive any error messa
 sudo netplan apply
 
 
-Configuring local hostname resolution[​](https://heading/)
+**Configuring local hostname resolution**
+
 Edit /etc/hosts (on your Ubuntu VM and debhost) to allow local hostname resolution for username-ubuntu to 192.168.245.5
 Test your network connectivity (both internally and to the internet) using ping before continuing.
 
