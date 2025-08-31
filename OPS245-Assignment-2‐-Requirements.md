@@ -1,6 +1,6 @@
-OPS245 Assignment 2
+**OPS245 Assignment 2**
 
-Overview[​](http://heading/)
+**Overview**
 In Assignment 2 you will install configure a LAMP stack, which is an acronym that originally stood for Linux, Apache, MySQL and PHP. LAMP is a commonly used acronym and combination of technologies for hosting web based applications. In fact, newer technologies that have come along to replace elements of the LAMP stack tend to pick their name based on the letter in the acronym that they are providing services for (ie MariaDB or MongoDB, Perl or Python). You will then use this platform to install and host Wordpress (a popular free and open source content management system or CMS). You will also configure your firewall to further enhance the security of your computer system.
 This assignment will be completed inside an Ubuntu VM similar to what you used in Assignment 1.
 Do not use the old Ubuntu install, you will need to create a brand new one using the same install media that you used in Assignment 1. For this install, you can use a full GUI instead of the minimal installation. However, keep in mind that you will be changing the target to CLI for this VM.
