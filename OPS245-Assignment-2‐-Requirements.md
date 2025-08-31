@@ -1,6 +1,6 @@
-**OPS245 Assignment 2**
+# **OPS245 Assignment 2**
 
-**Overview**
+## **Overview**
 
 In Assignment 2 you will install configure a LAMP stack, which is an acronym that originally stood for Linux, Apache, MySQL and PHP. LAMP is a commonly used acronym and combination of technologies for hosting web based applications. In fact, newer technologies that have come along to replace elements of the LAMP stack tend to pick their name based on the letter in the acronym that they are providing services for (ie MariaDB or MongoDB, Perl or Python). You will then use this platform to install and host Wordpress (a popular free and open source content management system or CMS). You will also configure your firewall to further enhance the security of your computer system.
 This assignment will be completed inside an Ubuntu VM similar to what you used in Assignment 1.
@@ -46,16 +46,20 @@ sudo netplan apply
 Edit /etc/hosts (on your Ubuntu VM and debhost) to allow local hostname resolution for username-ubuntu to 192.168.245.5
 Test your network connectivity (both internally and to the internet) using ping before continuing.
 
-Updating and Installing Packages[​](https://heading/)
+**Updating and Installing Packages**
+
 Before proceeding make sure you have updated your system using apt.
-Install the following packages using apt[​](http://heading/)
-apache2: this is the Apache web server software.
-php: this is the PHP server software, which allows Apache to run more complex websites.
-php-mysql: this is a PHP extension that allows PHP to use a MySQL server.
-mariadb-server: this is the database software.
-wordpress: a popular LAMP application used to build websites.
-nftables: a firewall designed as a replacement for iptables. It supports iptables syntax and translates them into nftables rules.
-Configuring Your Firewall (nftables and iptables)[​](https://heading/)
+**Install the following packages using apt**
+
+* apache2: this is the Apache web server software.
+* php: this is the PHP server software, which allows Apache to run more complex websites.
+* php-mysql: this is a PHP extension that allows PHP to use a MySQL server.
+* mariadb-server: this is the database software.
+* wordpress: a popular LAMP application used to build websites.
+* nftables: a firewall designed as a replacement for iptables. It supports iptables syntax and translates them into nftables rules.
+
+**Configuring Your Firewall (nftables and iptables)**
+
 Use systemctl to:
 stop ufw and prevent it from starting automatically on boot
 start nftables and configure it to start automatically on boot
@@ -70,7 +74,8 @@ sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 sudo iptables -A INPUT -p udp --dport 53 -j ACCEPT
 Save your firewall configuration
 ________________
-How to save firewall config:
+**How to save firewall config:**
+
 Step 1: Save your iptables rules
 sudo iptables-save > /etc/iptables.rules
 step 2: Create a systemd service
@@ -100,13 +105,16 @@ sudo reboot
 sudo iptables -L -n -v   # confirm rules persist after reboot
 ________________
 
-Configuring Apache[​](https://heading/)
+**Configuring Apache**
+
 Confirm the apache2 service is running using systemctl, and that it is set to start automatically on boot. Use the appropriate systemctl commands if either of these is not configured.
 Confirm that you can connect to your web server using a web browser. Note: If you can't connect to it from outside the machine - perhaps your firewall is blocking access to the web server.
 from your Ubuntu VM (you can test using lynx)
 from the host (you can test using Firefox with your Ubuntu VM’s IP address). You should see the Apache Test Page.
 I can not connect to internet, duo to using network1, not the default network adapter.
-Configuring MariaDB[​](http://heading/)
+
+**Configuring MariaDB**
+
 Confirm the mariadb service is running using systemctl, and that it is set to start automatically on boot. Use the appropriate systemctl commands if either of these is not configured.
 Run the mysql secure installation script by issuing the command sudo mysql_secure_installation and follow the prompts onscreen to:
 Set the root password to your Seneca username
@@ -141,15 +149,8 @@ Reload the privilege tables:
 FLUSH PRIVILEGES;
 
 
+**Configuring Wordpress**
 
-
-
-
-
-
-
-
-Configuring Wordpress[​](http://heading/)
 Create a virtual host file in /etc/apache2/sites-available/wordpress.conf with the following contents:
 Alias /blog /usr/share/wordpress
 <Directory /usr/share/wordpress>
