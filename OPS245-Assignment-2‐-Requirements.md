@@ -18,6 +18,7 @@ Submission: You will be submitting your completed work through a series of scree
 Using the appropriate systemctl commands, set your Ubuntu vm to boot into CLI (multi-user.target) by default. Either reboot or use isolate to set it to CLI. Do the rest of the assignment using this interface.
 
 **Setting a static IP & hostname**
+
 Set a static IP on your Ubuntu VM:
 use VIM or Nano to edit /etc/netplan/99_config.yaml (remember to use sudo)
 substitute enp1s0 with the interface on your VM (confirm with ip a)
