@@ -4,24 +4,21 @@
 
 In Assignment 2 you will install configure a LAMP stack, which is an acronym that originally stood for Linux, Apache, MySQL and PHP. LAMP is a commonly used acronym and combination of technologies for hosting web based applications. In fact, newer technologies that have come along to replace elements of the LAMP stack tend to pick their name based on the letter in the acronym that they are providing services for (ie MariaDB or MongoDB, Perl or Python). You will then use this platform to install and host Wordpress (a popular free and open source content management system or CMS). You will also configure your firewall to further enhance the security of your computer system.
 This assignment will be completed inside an Ubuntu VM similar to what you used in Assignment 1.
-Do not use the old Ubuntu install, you will need to create a brand new one using the same install media that you used in Assignment 1. For this install, you can use a full GUI instead of the minimal installation. However, keep in mind that you will be changing the target to CLI for this VM.
+You will need to create a brand new one using the same install media that you used in Assignment 1. For this install, you can use a full GUI instead of the minimal installation. However, keep in mind that you will be changing the target to CLI for this VM.
 If you need to redownload the image you can find it here:
 https://ubuntu.com/download/desktop
 The current version as of Winter 2025 is 24.04.2
+
 The VM name and hostname for this Ubuntu VM will be “<username>-ubuntu”, replacing <username> with your actual username (ex. hheim-ubuntu)
-Important information[​](http://heading/)
-Weight: 15% of your overall grade
-Due Date: April 10
 Submission: You will be submitting your completed work through a series of screenshots on Blackboard. (See below.)
 
 
+**Setting your Ubuntu VM to command line**
 
-
-
-Setting your Ubuntu VM to command line[​](https://heading/)
 Using the appropriate systemctl commands, set your Ubuntu vm to boot into CLI (multi-user.target) by default. Either reboot or use isolate to set it to CLI. Do the rest of the assignment using this interface.
-Setting a static IP & hostname[​](http://heading/)
-Set a static IP on your Ubuntu VM:[​](http://heading/)
+
+`**Setting a static IP & hostname**`
+Set a static IP on your Ubuntu VM:
 use VIM or Nano to edit /etc/netplan/99_config.yaml (remember to use sudo)
 substitute enp1s0 with the interface on your VM (confirm with ip a)
 add the following configuration to the file:
